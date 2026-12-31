@@ -1,0 +1,12 @@
+{
+  "name": "fastly-xhttp-relay",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "js-compute-runtime --env TARGET_DOMAIN=https://rv.uvlist.tech:443,PUBLIC_RELAY_PATH=/api,RELAY_PATH=/api ./src/index.js ./bin/main.wasm"
+  },
+  "devDependencies": {
+    "@fastly/js-compute": "^3.29.2"
+  }
+}

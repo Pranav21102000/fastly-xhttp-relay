@@ -1,0 +1,9 @@
+authors = ["Pranav21102000"]
+description = "Fastly Compute HTTP relay to rv.uvlist.tech"
+language = "javascript"
+manifest_version = 3
+name = "fastly-xhttp-relay"
+
+[scripts]
+build = "npm run build"
+post_init = "npm install"

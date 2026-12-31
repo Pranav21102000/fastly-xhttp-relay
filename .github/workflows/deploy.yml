@@ -1,0 +1,35 @@
+name: Deploy Fastly Compute relay
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Fastly CLI
+        uses: fastly/compute-actions/setup@v10
+        with:
+          token: ${{ secrets.FASTLY_API_TOKEN }}
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build and publish
+        env:
+          FASTLY_API_TOKEN: ${{ secrets.FASTLY_API_TOKEN }}
+          FASTLY_SERVICE_ID: ${{ secrets.FASTLY_SERVICE_ID }}
+        run: |
+          if [ -n "$FASTLY_SERVICE_ID" ]; then
+            fastly compute publish --token "$FASTLY_API_TOKEN" --service-id "$FASTLY_SERVICE_ID" --non-interactive
+          else
+            fastly compute publish --token "$FASTLY_API_TOKEN" --non-interactive
+          fi
